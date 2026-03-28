@@ -98,4 +98,20 @@ answers:
  
 #### Reflection Publisher-2
 
+1. In the Model-View Controller (MVC) compound pattern, there is no “Service” and “Repository”.
+Model in MVC covers both data storage and business logic. Explain based on your
+understanding of design principles, why we need to separate “Service” and “Repository” from
+a Model?
+2. What happens if we only use the Model? Explain your imagination on how the interactions
+between each model (Program, Subscriber, Notification) affect the code complexity for
+each model?
+3. Have you explored more about Postman? Tell us how this tool helps you to test your current
+work. You might want to also list which features in Postman you are interested in or feel like it
+is helpful to help your Group Project or any of your future software engineering projects.
+
+answers:
+1. Basic MVC dictates model does data storage and business logic, but this breaks the SRP principle. Fitting so many responsibilities into one component of the system introduces very tight coupling, increasing complexity and reducing maintainability. This is why we need to fragment it.
+2. The code would be tangled together. Introducing a change to one will break code elsewhere.
+3. I have, it lets me repeatedly send http requests to test endpoints I've made. I'm interested in using its more advanced features I've heard of like automated testing.
+
 #### Reflection Publisher-3
