@@ -58,18 +58,18 @@ You can install Postman via this website: https://www.postman.com/downloads/
     -   [ x] Commit: `Implement delete function in Subscriber repository.`
     -   [ x] Write answers of your learning module's "Reflection Publisher-1" questions in this README.
 -   **STAGE 2: Implement services and controllers**
-    -   [ ] Commit: `Create Notification service struct skeleton.`
-    -   [ ] Commit: `Implement subscribe function in Notification service.`
-    -   [ ] Commit: `Implement subscribe function in Notification controller.`
-    -   [ ] Commit: `Implement unsubscribe function in Notification service.`
-    -   [ ] Commit: `Implement unsubscribe function in Notification controller.`
-    -   [ ] Write answers of your learning module's "Reflection Publisher-2" questions in this README.
+    -   [ x] Commit: `Create Notification service struct skeleton.`
+    -   [ x] Commit: `Implement subscribe function in Notification service.`
+    -   [ x] Commit: `Implement subscribe function in Notification controller.`
+    -   [ x] Commit: `Implement unsubscribe function in Notification service.`
+    -   [ x] Commit: `Implement unsubscribe function in Notification controller.`
+    -   [ x] Write answers of your learning module's "Reflection Publisher-2" questions in this README.
 -   **STAGE 3: Implement notification mechanism**
-    -   [ ] Commit: `Implement update method in Subscriber model to send notification HTTP requests.`
-    -   [ ] Commit: `Implement notify function in Notification service to notify each Subscriber.`
-    -   [ ] Commit: `Implement publish function in Program service and Program controller.`
-    -   [ ] Commit: `Edit Product service methods to call notify after create/delete.`
-    -   [ ] Write answers of your learning module's "Reflection Publisher-3" questions in this README.
+    -   [ x] Commit: `Implement update method in Subscriber model to send notification HTTP requests.`
+    -   [ x] Commit: `Implement notify function in Notification service to notify each Subscriber.`
+    -   [ x] Commit: `Implement publish function in Program service and Program controller.`
+    -   [ x] Commit: `Edit Product service methods to call notify after create/delete.`
+    -   [ x] Write answers of your learning module's "Reflection Publisher-3" questions in this README.
 
 ## Your Reflections
 This is the place for you to write reflections:
@@ -78,40 +78,18 @@ This is the place for you to write reflections:
 
 #### Reflection Publisher-1
 
-1. In the Observer pattern diagram explained by the Head First Design Pattern book, Subscriber
-is defined as an interface. Explain based on your understanding of Observer design patterns,
-do we still need an interface (or trait in Rust) in this BambangShop case, or a single Model
-struct is enough?
-2. id in Program and url in Subscriber is intended to be unique. Explain based on your
-understanding, is using Vec (list) sufficient or using DashMap (map/dictionary) like we currently
-use is necessary for this case?
-3. When programming using Rust, we are enforced by rigorous compiler constraints to make a
-thread-safe program. In the case of the List of Subscribers (SUBSCRIBERS) static variable, we
-used the DashMap external library for thread safe HashMap. Explain based on your
-understanding of design patterns, do we still need DashMap or we can implement Singleton
-pattern instead?
-
-answers:
 1. A single model struct is enough for this project. The observer pattern typically needs interface as the publisher may need to communicate with different kinds of subscribers. However, we've defined subscribers to only differ by url and name. As rust enforces the definition at compile time, we do not need anymore interface/traits.
 2. Dashmap is better but not necessary. As id and url are unique, we can make use of map's O(1) speed property for lookup and insertion. However, it should still be possible to refactor the code to use vec.
 3. Dashmap is suppose to be a thread safe version of hashmap, compliant with rust's compile restrictions. In a way, dashmap is already a singleton pattern, just with thread safety.
  
 #### Reflection Publisher-2
 
-1. In the Model-View Controller (MVC) compound pattern, there is no “Service” and “Repository”.
-Model in MVC covers both data storage and business logic. Explain based on your
-understanding of design principles, why we need to separate “Service” and “Repository” from
-a Model?
-2. What happens if we only use the Model? Explain your imagination on how the interactions
-between each model (Program, Subscriber, Notification) affect the code complexity for
-each model?
-3. Have you explored more about Postman? Tell us how this tool helps you to test your current
-work. You might want to also list which features in Postman you are interested in or feel like it
-is helpful to help your Group Project or any of your future software engineering projects.
-
-answers:
 1. Basic MVC dictates model does data storage and business logic, but this breaks the SRP principle. Fitting so many responsibilities into one component of the system introduces very tight coupling, increasing complexity and reducing maintainability. This is why we need to fragment it.
 2. The code would be tangled together. Introducing a change to one will break code elsewhere.
 3. I have, it lets me repeatedly send http requests to test endpoints I've made. I'm interested in using its more advanced features I've heard of like automated testing.
 
 #### Reflection Publisher-3
+
+1. We use push model as publisher calls NotificationService when a product is made and or deleted.
+2. If we used pull instead, subscriber would need to constantly "ask" publisher whether theres a new notification or not, which is disadvantageous for wasting traffic (more often than not there wont be notifs)
+3. If not multithreaded, the app would send notifs one by one to every subscriber. Each notif blocking the next, making it very inefficient.
